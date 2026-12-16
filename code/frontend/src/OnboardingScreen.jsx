@@ -66,8 +66,8 @@ function KiaraHeader({ stepKey, isLastStep }) {
           borderRadius: "50%",
           objectFit: "cover",
           margin: "0 auto 16px",
-          border: `2px solid ${colors.primary}`,
-          boxShadow: "0 0 24px rgba(108,99,255,0.35)",
+          border: `2px solid ${colors.gold}`,
+          boxShadow: "0 0 24px rgba(212, 175, 55, 0.3)",
         }}
       />
       <h2 style={{ color: colors.text, fontSize: 21, fontWeight: 800, marginBottom: 8 }}>
@@ -226,9 +226,9 @@ function choiceBtnStyle(selected) {
   return {
     padding: "14px 18px",
     borderRadius: 14,
-    border: `1px solid ${selected ? colors.primary : colors.border}`,
-    background: selected ? "rgba(108,99,255,0.15)" : colors.card,
-    color: selected ? colors.primary : colors.text,
+    border: `1px solid ${selected ? "rgba(212, 175, 55, 0.45)" : colors.border}`,
+    background: selected ? "rgba(212, 175, 55, 0.12)" : colors.card,
+    color: selected ? colors.gold : colors.text,
     fontWeight: 600,
     fontSize: 14,
     cursor: "pointer",

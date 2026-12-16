@@ -2,12 +2,10 @@ import { useState, useEffect } from "react";
 import { colors } from "./design-system/colors";
 
 export default function HomeScreen({
-  userId,
   accessToken,
   styleDNA,
   onAnalyze,
   onViewLooks,
-  onWardrobe,
   onPalette,
 }) {
   // Module 3: dashboard now owns its own data fetch instead of relying
@@ -16,7 +14,7 @@ export default function HomeScreen({
   // page refresh — before this, the dashboard forgot everything the
   // moment the tab reloaded.
   const [analyses, setAnalyses] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(accessToken));
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -25,7 +23,6 @@ export default function HomeScreen({
     // a client-supplied user_id in the URL (that was a deliberate
     // security fix). So this fetch is gated on accessToken, not userId.
     if (!accessToken) {
-      setLoading(false);
       return;
     }
 
@@ -103,123 +100,170 @@ export default function HomeScreen({
       }}
     >
 
-      {/* Welcome Card */}
+      {/* Welcome Card — Haute Editorial Masthead */}
 
       <div
+        className="luxury-card"
         style={{
-          background: "linear-gradient(135deg, #111827 0%, #0F172A 100%)",
-          border: `1px solid ${colors.border}`,
+          background: "linear-gradient(180deg, #13161F 0%, #0D0F14 100%)",
+          border: "1px solid rgba(212, 175, 55, 0.25)",
           borderRadius: "24px",
-          padding: "24px",
+          padding: "24px 20px",
+          textAlign: "center",
+          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.08)",
         }}
       >
-        <h2
+        <p
           style={{
-            color: "#FFFFFF",
-            margin: 0,
-            fontSize: "26px",
-            fontWeight: "700",
+            color: colors.gold,
+            fontSize: "10px",
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            fontWeight: "600",
+            marginBottom: "8px",
           }}
         >
-          Welcome To SmartFit AI
+          Haute Intelligence &bull; Bespoke Wardrobe
+        </p>
+
+        <h2
+          style={{
+            fontFamily: "var(--font-serif)",
+            color: "#FFFFFF",
+            margin: 0,
+            fontSize: "30px",
+            fontWeight: "500",
+            letterSpacing: "0.02em",
+          }}
+        >
+          The Personal Style Suite
         </h2>
 
         <p
           style={{
             color: colors.textSecondary,
-            marginTop: "12px",
-            lineHeight: "1.7",
-            fontSize: "14px",
+            marginTop: "10px",
+            lineHeight: "1.6",
+            fontSize: "13.5px",
+            maxWidth: "340px",
+            marginInline: "auto",
           }}
         >
-          Know your best suited clothes based on your body shape, skin tone and Style DNA.
+          Flawless proportions curated by computer vision and harmonic undertone profiling.
         </p>
       </div>
 
-      {/* Style Profile */}
+      {/* Style Profile Dossier */}
 
       <div
+        className="luxury-card"
         style={{
-          background: "#111827",
+          background: "linear-gradient(180deg, #13161F 0%, #0D0F14 100%)",
           border: `1px solid ${colors.border}`,
           borderRadius: "24px",
-          padding: "20px",
+          padding: "22px 20px",
         }}
       >
-        <h3
+        <div
           style={{
-            color: "#FFFFFF",
-            marginTop: 0,
-            marginBottom: "20px",
-            textAlign: "center",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "16px",
+            borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+            paddingBottom: "10px",
           }}
         >
-          Your Style Profile
-        </h3>
+          <span
+            style={{
+              color: colors.gold,
+              fontSize: "10px",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              fontWeight: "600",
+            }}
+          >
+            Style DNA Dossier
+          </span>
+          <span style={{ color: colors.textSecondary, fontSize: "11px" }}>
+            ✦ Verified
+          </span>
+        </div>
 
         {loading ? (
-          <p style={{ color: colors.textSecondary, textAlign: "center", fontSize: "13px" }}>
-            Loading your profile...
+          <p style={{ color: colors.textSecondary, textAlign: "center", fontSize: "13px", padding: "16px 0" }}>
+            Retrieving couture dossier...
           </p>
         ) : (
           <>
-            <p
+            <h3
               style={{
-                color: "#6C63FF",
+                fontFamily: "var(--font-serif)",
+                color: "#FFFFFF",
                 textAlign: "center",
-                fontWeight: "700",
-                fontSize: "16px",
-                marginBottom: "16px",
+                fontWeight: "500",
+                fontSize: "22px",
+                margin: "0 0 4px 0",
+                letterSpacing: "0.03em",
               }}
             >
-              {styleDNA?.styleIdentity || "No Style DNA Yet"}
-            </p>
+              {styleDNA?.styleIdentity || (latest ? "Signature Silhouette" : "Dossier Pending")}
+            </h3>
 
             <p
               style={{
-                color: "#B3B7C2",
+                color: colors.gold,
                 textAlign: "center",
-                fontSize: "13px",
-                marginBottom: "20px",
+                fontSize: "12px",
+                letterSpacing: "0.05em",
+                textTransform: "uppercase",
+                marginBottom: "18px",
+                fontWeight: "500",
               }}
             >
-              {styleDNA?.fitPreference}
+              {styleDNA?.fitPreference || "Harmonic proportions & tailored balance"}
             </p>
 
             <div
               style={{
-                display: "flex",
-                justifyContent: "space-between",
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: "8px",
+                background: "rgba(0, 0, 0, 0.35)",
+                border: "1px solid rgba(255, 255, 255, 0.05)",
+                borderRadius: "16px",
+                padding: "14px 10px",
+                textAlign: "center",
               }}
             >
               <div>
-                <p style={{ color: colors.textSecondary, fontSize: "12px" }}>
-                  Skin Tone
+                <p style={{ color: colors.textSecondary, fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 4px 0" }}>
+                  Undertone
                 </p>
-                <h4 style={{ color: colors.primary, margin: 0 }}>
-                  {skinTone || "Not Analyzed Yet"}
+                <h4 style={{ color: colors.gold, margin: 0, fontSize: "13px", fontWeight: "600" }}>
+                  {skinTone || "Pending"}
                 </h4>
               </div>
 
-              <div>
-                <p style={{ color: colors.textSecondary, fontSize: "12px" }}>
-                  Body Shape
+              <div style={{ borderInline: "1px solid rgba(255, 255, 255, 0.06)" }}>
+                <p style={{ color: colors.textSecondary, fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 4px 0" }}>
+                  Morphology
                 </p>
-                <h4 style={{ color: "#FFFFFF", margin: 0 }}>
+                <h4 style={{ color: "#FFFFFF", margin: 0, fontSize: "13px", fontWeight: "600" }}>
                   {bodyShape || "—"}
                   {bodyShapeConfidence ? (
-                    <span style={{ color: colors.textSecondary, fontSize: "11px", fontWeight: 400 }}>
-                      {" "}({bodyShapeConfidence}%)
+                    <span style={{ color: colors.gold, fontSize: "10px", display: "block", fontWeight: "400" }}>
+                      {bodyShapeConfidence}%
                     </span>
                   ) : null}
                 </h4>
               </div>
 
               <div>
-                <p style={{ color: colors.textSecondary, fontSize: "12px" }}>
-                  Analyses Run
+                <p style={{ color: colors.textSecondary, fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 4px 0" }}>
+                  Sessions
                 </p>
-                <h4 style={{ color: "#FFFFFF", margin: 0 }}>
+                <h4 style={{ color: "#FFFFFF", margin: 0, fontSize: "13px", fontWeight: "600" }}>
                   {analyses.length}
                 </h4>
               </div>
@@ -228,53 +272,93 @@ export default function HomeScreen({
         )}
 
         {error && (
-          <p style={{ color: "#FF6B6B", fontSize: "12px", textAlign: "center", marginTop: "12px" }}>
-            Couldn't load history — {error}
+          <p style={{ color: "#F43F5E", fontSize: "12px", textAlign: "center", marginTop: "12px" }}>
+            {error}
           </p>
         )}
       </div>
 
-      {/* Primary Action */}
+      {/* Primary Actions */}
 
-      <button
-        onClick={onAnalyze}
-        style={{
-          background: colors.primary,
-          color: "#FFFFFF",
-          border: "none",
-          borderRadius: "18px",
-          padding: "18px",
-          fontWeight: "700",
-          fontSize: "16px",
-          cursor: "pointer",
-        }}
-      >
-        {latest ? "Re-Analyze Yourself" : "Analyze Yourself"}
-      </button>
+      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+        <button
+          onClick={onAnalyze}
+          style={{
+            background: "linear-gradient(135deg, #E5C365 0%, #D4AF37 50%, #C5A059 100%)",
+            color: "#08090C",
+            border: "none",
+            borderRadius: "16px",
+            padding: "16px",
+            fontWeight: "700",
+            fontSize: "13px",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            cursor: "pointer",
+            boxShadow: "0 8px 24px rgba(212, 175, 55, 0.25)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+          }}
+        >
+          <span>✦</span>
+          <span>{latest ? "Recalibrate Silhouette" : "Analyze Silhouette"}</span>
+        </button>
 
-      {/* Secondary Action */}
+        {latest && onViewLooks && (
+          <button
+            onClick={onViewLooks}
+            style={{
+              background: "rgba(212, 175, 55, 0.08)",
+              color: "#FFFFFF",
+              border: "1px solid rgba(212, 175, 55, 0.35)",
+              borderRadius: "16px",
+              padding: "16px",
+              fontWeight: "600",
+              fontSize: "13px",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+            }}
+          >
+            <span>👗</span>
+            <span>Explore Curated Looks</span>
+          </button>
+        )}
 
-      <button
-        onClick={onPalette}
-        style={{
-          background: "#0F172A",
-          color: "#FFFFFF",
-          border: "1px solid #6C63FF",
-          borderRadius: "18px",
-          padding: "18px",
-          fontWeight: "700",
-          fontSize: "16px",
-          cursor: "pointer",
-        }}
-      >
-        🎨 View My Colors
-      </button>
+        <button
+          onClick={onPalette}
+          style={{
+            background: "rgba(255, 255, 255, 0.03)",
+            color: colors.textSecondary,
+            border: `1px solid ${colors.border}`,
+            borderRadius: "16px",
+            padding: "14px",
+            fontWeight: "600",
+            fontSize: "13px",
+            letterSpacing: "0.04em",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+          }}
+        >
+          <span>🎨</span>
+          <span>View Color Intelligence</span>
+        </button>
+      </div>
 
       {/* Previous Analysis */}
 
       <div
+        className="luxury-card"
         style={{
-          background: "#111827",
+          background: "#0D0F14",
           border: `1px solid ${colors.border}`,
           borderRadius: "20px",
           padding: "20px",
@@ -282,18 +366,21 @@ export default function HomeScreen({
       >
         <h3
           style={{
+            fontFamily: "var(--font-serif)",
             color: "#FFFFFF",
             marginTop: 0,
             marginBottom: "16px",
+            fontSize: "18px",
+            fontWeight: "500",
             textAlign: "center",
           }}
         >
-          Previous Analysis
+          Analysis Archive
         </h3>
 
         {loading && (
           <p style={{ color: colors.textSecondary, textAlign: "center", fontSize: "13px" }}>
-            Loading...
+            Loading archive...
           </p>
         )}
 
@@ -310,16 +397,17 @@ export default function HomeScreen({
             <div
               key={a.id}
               style={{
-                background: "#1A1F2E",
+                background: "rgba(255, 255, 255, 0.02)",
+                border: "1px solid rgba(255, 255, 255, 0.05)",
                 borderRadius: "14px",
                 padding: "14px",
                 marginBottom: "10px",
               }}
             >
-              <p style={{ color: "#FFFFFF", fontWeight: "700", marginBottom: "4px" }}>
-                {a.body_shape || "Unknown shape"} · {a.skin_tone || "Unknown tone"}
+              <p style={{ color: "#FFFFFF", fontWeight: "600", marginBottom: "4px", fontSize: "13px" }}>
+                {a.body_shape || "Silhouette"} · {a.skin_tone || "Undertone"}
               </p>
-              <p style={{ color: colors.textSecondary, fontSize: "12px" }}>
+              <p style={{ color: colors.textSecondary, fontSize: "11px", margin: 0 }}>
                 {formatDate(a.created_at)}
               </p>
             </div>

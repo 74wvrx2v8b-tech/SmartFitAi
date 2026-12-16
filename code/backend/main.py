@@ -60,6 +60,16 @@ FRONTEND_ORIGINS = os.getenv("FRONTEND_ORIGINS", "").split(",") if os.getenv("FR
 DEFAULT_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+    "http://localhost:5000",
+    "http://127.0.0.1:5000",
+    "http://localhost:2026",
+    "http://127.0.0.1:2026",
+    "http://localhost:40001",
+    "http://127.0.0.1:40001",
     "https://smart-fit-ai-six.vercel.app",
     "https://smart-fit-ai-smart-fit-ai-11.vercel.app",
 ]
@@ -67,11 +77,7 @@ ALLOWED_ORIGINS = list(dict.fromkeys(DEFAULT_ORIGINS + [o for o in FRONTEND_ORIG
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://smart-fit-ai-six.vercel.app",
-    ],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -313,130 +319,187 @@ def get_fit_recommendation(measurements_cm: dict, category: str, fit_type: str =
 
 OUTFITS = {
     "Warm Fair": [
-        {"name": "Peach linen shirt", "style": "Casual", "occasion": "Everyday", "color": "#F4A261", "tip": "Warm peach mirrors your natural glow"},
-        {"name": "Rust co-ord set", "style": "Trendy", "occasion": "Brunch", "color": "#E76F51", "tip": "Rust tones make fair warm skin pop"},
-        {"name": "Teal kurta", "style": "Ethnic", "occasion": "Festive", "color": "#2A9D8F", "tip": "Teal creates a striking warm contrast"},
-        {"name": "Cream linen blazer", "style": "Smart casual", "occasion": "Office", "color": "#E9C46A", "tip": "Golden neutrals are your best friend"},
-        {"name": "Charcoal slim trousers", "style": "Classic", "occasion": "Formal", "color": "#264653", "tip": "Deep anchors balance your lightness"},
+        {"name": "Peach Chiffon Belted Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Silk Chiffon", "style": "Feminine", "occasion": "Brunch", "color": "#F4A261", "tip": "Soft peach highlights fair warm undertones with flattering waist cinch", "tags": {"styleIdentity": ["Modern Professional", "Clean Minimal"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Rust Pleated A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Italian Crepe", "style": "Feminine", "occasion": "Date Night", "color": "#E76F51", "tip": "Rust tones add depth and radiant warmth to fair skin", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Teal Fit & Flare Cocktail Dress", "category": "Dress", "silhouette": "Fit & Flare", "fabric": "Satin Drape", "style": "Classic", "occasion": "Party", "color": "#2A9D8F", "tip": "Striking jewel contrast illuminates fair warm complexion", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Peach linen shirt", "category": "Outfit", "silhouette": "Tailored", "style": "Casual", "occasion": "Everyday", "color": "#F4A261", "tip": "Warm peach mirrors your natural glow"},
+        {"name": "Rust co-ord set", "category": "Co-ord", "silhouette": "Relaxed Two-Piece", "style": "Trendy", "occasion": "Brunch", "color": "#E76F51", "tip": "Rust tones make fair warm skin pop"},
+        {"name": "Teal kurta", "category": "Outfit", "silhouette": "Straight Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#2A9D8F", "tip": "Teal creates a striking warm contrast"},
+        {"name": "Cream linen blazer", "category": "Suit", "silhouette": "Structured", "style": "Smart casual", "occasion": "Office", "color": "#E9C46A", "tip": "Golden neutrals are your best friend"},
+        {"name": "Charcoal slim trousers", "category": "Outfit", "silhouette": "Slim Tailored", "style": "Classic", "occasion": "Formal", "color": "#264653", "tip": "Deep anchors balance your lightness"},
     ],
     "Neutral Fair": [
-        {"name": "Powder blue Oxford", "style": "Smart casual", "occasion": "Office", "color": "#A8DADC", "tip": "Soft blues balance fair neutral skin"},
-        {"name": "Navy blazer + white trousers", "style": "Classic", "occasion": "Formal", "color": "#457B9D", "tip": "Navy is universally flattering"},
-        {"name": "Slate grey turtleneck", "style": "Minimal", "occasion": "Everyday", "color": "#1D3557", "tip": "Cool neutrals add sophistication"},
-        {"name": "Crimson polo", "style": "Smart casual", "occasion": "Weekend", "color": "#E63946", "tip": "Bold reds energise a fair neutral tone"},
-        {"name": "Off-white linen set", "style": "Relaxed", "occasion": "Casual", "color": "#F1FAEE", "tip": "Clean whites keep you effortless"},
+        {"name": "Powder Blue Tailored Shirt Dress", "category": "Dress", "silhouette": "Shirt Dress", "fabric": "Cotton Poplin", "style": "Smart casual", "occasion": "Office", "color": "#A8DADC", "tip": "Clean tailored lines harmonize with neutral fair undertones", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Navy Bias-Cut Slip Evening Gown", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Silk Satin", "style": "Classic", "occasion": "Party", "color": "#1D3557", "tip": "Deep navy delivers effortless timeless refinement", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid"]}},
+        {"name": "Crimson Flared A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Fine Crepe", "style": "Feminine", "occasion": "Date Night", "color": "#E63946", "tip": "Vibrant ruby creates dramatic, flattering focus for neutral skin", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Powder blue Oxford", "category": "Outfit", "silhouette": "Classic Tailored", "style": "Smart casual", "occasion": "Office", "color": "#A8DADC", "tip": "Soft blues balance fair neutral skin"},
+        {"name": "Navy blazer + white trousers", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#457B9D", "tip": "Navy is universally flattering"},
+        {"name": "Slate grey turtleneck", "category": "Outfit", "silhouette": "Fitted", "style": "Minimal", "occasion": "Everyday", "color": "#1D3557", "tip": "Cool neutrals add sophistication"},
+        {"name": "Crimson polo", "category": "Outfit", "silhouette": "Fitted Casual", "style": "Smart casual", "occasion": "Weekend", "color": "#E63946", "tip": "Bold reds energise a fair neutral tone"},
+        {"name": "Off-white linen set", "category": "Co-ord", "silhouette": "Relaxed Two-Piece", "style": "Relaxed", "occasion": "Casual", "color": "#F1FAEE", "tip": "Clean whites keep you effortless"},
     ],
     "Cool Fair": [
-        {"name": "Lavender linen set", "style": "Relaxed", "occasion": "Weekend", "color": "#CDB4DB", "tip": "Cool pastels enhance your undertone"},
-        {"name": "Blush pink midi", "style": "Feminine", "occasion": "Brunch", "color": "#FFC8DD", "tip": "Blush softly complements cool fair skin"},
-        {"name": "Baby blue co-ord", "style": "Fresh", "occasion": "Casual", "color": "#BDE0FE", "tip": "Cool blues are your signature"},
-        {"name": "Soft lilac kurta", "style": "Ethnic", "occasion": "Festive", "color": "#FFAFCC", "tip": "Warm-cool pinks suit you perfectly"},
-        {"name": "Ice grey blazer", "style": "Classic", "occasion": "Formal", "color": "#A2D2FF", "tip": "Steel tones look polished on you"},
+        {"name": "Lavender Belted Wrap Midi Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Feminine", "occasion": "Brunch", "color": "#CDB4DB", "tip": "Pastel lilac enhances cool porcelain undertones with defined silhouette", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Blush Pink Tiered Maxi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Chiffon", "style": "Feminine", "occasion": "Wedding", "color": "#FFC8DD", "tip": "Blush softly complements cool fair skin with airy grace", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Triangle", "Oval", "Inverted Triangle"]}},
+        {"name": "Ice Blue Sculptural Slip Gown", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Hammered Satin", "style": "Couture", "occasion": "Date Night", "color": "#BDE0FE", "tip": "Steel blue tones provide luminous cool clarity", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Trapezoid"]}},
+        {"name": "Lavender linen set", "category": "Co-ord", "silhouette": "Relaxed", "style": "Relaxed", "occasion": "Weekend", "color": "#CDB4DB", "tip": "Cool pastels enhance your undertone"},
+        {"name": "Blush pink midi", "category": "Dress", "silhouette": "Midi", "style": "Feminine", "occasion": "Brunch", "color": "#FFC8DD", "tip": "Blush softly complements cool fair skin"},
+        {"name": "Baby blue co-ord", "category": "Co-ord", "silhouette": "Relaxed", "style": "Fresh", "occasion": "Casual", "color": "#BDE0FE", "tip": "Cool blues are your signature"},
+        {"name": "Soft lilac kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#FFAFCC", "tip": "Warm-cool pinks suit you perfectly"},
+        {"name": "Ice grey blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#A2D2FF", "tip": "Steel tones look polished on you"},
     ],
     "Warm Light": [
-        {"name": "Golden yellow kurta", "style": "Ethnic", "occasion": "Festive", "color": "#E9C46A", "tip": "Warm yellows make your skin radiate"},
-        {"name": "Terracotta co-ord set", "style": "Trendy", "occasion": "Brunch", "color": "#F4A261", "tip": "Terracotta is your signature tone"},
-        {"name": "Rust linen shirt + chinos", "style": "Casual", "occasion": "Everyday", "color": "#E76F51", "tip": "Earthy reds are made for warm light skin"},
-        {"name": "Forest green polo", "style": "Smart casual", "occasion": "Office", "color": "#264653", "tip": "Deep greens give you a grounded look"},
-        {"name": "Teal bomber jacket", "style": "Streetwear", "occasion": "Weekend", "color": "#2A9D8F", "tip": "Jewel tones elevate warm light tones"},
+        {"name": "Golden Honey Silk Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Feminine", "occasion": "Party", "color": "#E9C46A", "tip": "Warm marigold gold illuminates light golden skin", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Terracotta Pleated Shirt Dress", "category": "Dress", "silhouette": "Shirt Dress", "fabric": "Linen Blend", "style": "Smart casual", "occasion": "Office", "color": "#F4A261", "tip": "Warm terracotta creates an approachable, polished look", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Rectangle", "Oval", "Trapezoid"]}},
+        {"name": "Forest Green Slip Evening Gown", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Hammered Satin", "style": "Couture", "occasion": "Wedding", "color": "#264653", "tip": "Deep emerald-forest anchors warm tones with royal depth", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid"]}},
+        {"name": "Golden yellow kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#E9C46A", "tip": "Warm yellows make your skin radiate"},
+        {"name": "Terracotta co-ord set", "category": "Co-ord", "silhouette": "Tailored Set", "style": "Trendy", "occasion": "Brunch", "color": "#F4A261", "tip": "Terracotta is your signature tone"},
+        {"name": "Rust linen shirt + chinos", "category": "Outfit", "silhouette": "Casual Tailored", "style": "Casual", "occasion": "Everyday", "color": "#E76F51", "tip": "Earthy reds are made for warm light skin"},
+        {"name": "Forest green polo", "category": "Outfit", "silhouette": "Fitted", "style": "Smart casual", "occasion": "Office", "color": "#264653", "tip": "Deep greens give you a grounded look"},
+        {"name": "Teal bomber jacket", "category": "Outfit", "silhouette": "Cropped Jacket", "style": "Streetwear", "occasion": "Weekend", "color": "#2A9D8F", "tip": "Jewel tones elevate warm light tones"},
     ],
     "Neutral Light": [
-        {"name": "Olive chinos + white tee", "style": "Casual", "occasion": "Everyday", "color": "#606C38", "tip": "Earthy olives are your natural match"},
-        {"name": "Camel blazer", "style": "Smart casual", "occasion": "Office", "color": "#DDA15E", "tip": "Warm neutrals feel effortlessly put together"},
-        {"name": "Chocolate brown kurta", "style": "Ethnic", "occasion": "Festive", "color": "#BC6C25", "tip": "Rich browns deepen your natural warmth"},
-        {"name": "Cream linen set", "style": "Relaxed", "occasion": "Weekend", "color": "#FEFAE0", "tip": "Warm whites give you a sun-kissed look"},
-        {"name": "Dark olive jacket", "style": "Streetwear", "occasion": "Casual", "color": "#283618", "tip": "Deep earth tones anchor you beautifully"},
+        {"name": "Camel Belted Trench Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Structured Gabardine", "style": "Smart casual", "occasion": "Office", "color": "#DDA15E", "tip": "Architectural tailoring flatters neutral light complexions", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Olive A-Line Tiered Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Linen Crepe", "style": "Relaxed", "occasion": "Everyday", "color": "#606C38", "tip": "Earthy olive balances silhouette proportions effortlessly", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Chocolate Silk Bias Slip Dress", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Silk Satin", "style": "Feminine", "occasion": "Date Night", "color": "#BC6C25", "tip": "Rich cocoa deepens natural warmth with understated luxury", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Olive chinos + white tee", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#606C38", "tip": "Earthy olives are your natural match"},
+        {"name": "Camel blazer", "category": "Suit", "silhouette": "Structured", "style": "Smart casual", "occasion": "Office", "color": "#DDA15E", "tip": "Warm neutrals feel effortlessly put together"},
+        {"name": "Chocolate brown kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#BC6C25", "tip": "Rich browns deepen your natural warmth"},
+        {"name": "Cream linen set", "category": "Co-ord", "silhouette": "Relaxed", "style": "Relaxed", "occasion": "Weekend", "color": "#FEFAE0", "tip": "Warm whites give you a sun-kissed look"},
+        {"name": "Dark olive jacket", "category": "Outfit", "silhouette": "Layered", "style": "Streetwear", "occasion": "Casual", "color": "#283618", "tip": "Deep earth tones anchor you beautifully"},
     ],
     "Cool Light": [
-        {"name": "Sky blue linen shirt", "style": "Casual", "occasion": "Everyday", "color": "#48CAE4", "tip": "Bright blues amplify cool light skin"},
-        {"name": "Ocean blue co-ord", "style": "Trendy", "occasion": "Brunch", "color": "#0096C7", "tip": "Ocean tones are made for you"},
-        {"name": "Midnight blue blazer", "style": "Classic", "occasion": "Formal", "color": "#0077B6", "tip": "Deep navy sharpens cool light tones"},
-        {"name": "Ice blue kurta", "style": "Ethnic", "occasion": "Festive", "color": "#ADE8F4", "tip": "Soft teals highlight your undertone"},
-        {"name": "Pale aqua polo", "style": "Smart casual", "occasion": "Office", "color": "#CAF0F8", "tip": "Cool aquas keep you fresh and clean"},
+        {"name": "Sky Blue Pleated Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Silk Crepe", "style": "Feminine", "occasion": "Brunch", "color": "#48CAE4", "tip": "Cool azure tones brighten fair-light complexion", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Midnight Blue Architectural Midi Dress", "category": "Dress", "silhouette": "Sheath", "fabric": "Structured Wool", "style": "Classic", "occasion": "Office", "color": "#0077B6", "tip": "Deep cerulean sharpens silhouette with commanding presence", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid"]}},
+        {"name": "Aquamarine Chiffon Evening Gown", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Chiffon", "style": "Couture", "occasion": "Wedding", "color": "#0096C7", "tip": "Floating aqua chiffon flatters cool undertones", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Triangle", "Oval"]}},
+        {"name": "Sky blue linen shirt", "category": "Outfit", "silhouette": "Relaxed", "style": "Casual", "occasion": "Everyday", "color": "#48CAE4", "tip": "Bright blues amplify cool light skin"},
+        {"name": "Ocean blue co-ord", "category": "Co-ord", "silhouette": "Trendy Set", "style": "Trendy", "occasion": "Brunch", "color": "#0096C7", "tip": "Ocean tones are made for you"},
+        {"name": "Midnight blue blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#0077B6", "tip": "Deep navy sharpens cool light tones"},
+        {"name": "Ice blue kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#ADE8F4", "tip": "Soft teals highlight your undertone"},
+        {"name": "Pale aqua polo", "category": "Outfit", "silhouette": "Fitted", "style": "Smart casual", "occasion": "Office", "color": "#CAF0F8", "tip": "Cool aquas keep you fresh and clean"},
     ],
     "Warm Medium": [
-        {"name": "Rust linen shirt + chinos", "style": "Casual", "occasion": "Everyday", "color": "#CB997E", "tip": "Warm neutrals make your skin glow"},
-        {"name": "Olive bomber + white tee", "style": "Streetwear", "occasion": "Weekend", "color": "#A5A58D", "tip": "Olive is your power neutral"},
-        {"name": "Mustard kurta", "style": "Ethnic", "occasion": "Festive", "color": "#DDBEA9", "tip": "Warm yellows enhance your undertone"},
-        {"name": "Brown leather jacket + black jeans", "style": "Smart casual", "occasion": "Evening", "color": "#6B705C", "tip": "Deep earth tones ground your whole look"},
-        {"name": "Terracotta co-ord set", "style": "Trendy", "occasion": "Brunch", "color": "#B7B7A4", "tip": "Terracotta is your signature colour"},
+        {"name": "Rust Silk Belted Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Feminine", "occasion": "Date Night", "color": "#CB997E", "tip": "Earthy rust brings out a sunlit golden glow", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Mustard Pleated A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Cotton Silk", "style": "Feminine", "occasion": "Festive", "color": "#DDBEA9", "tip": "Warm honey undertones create festive richness", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Olive Tailored Blazer Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Structured Crepe", "style": "Smart casual", "occasion": "Office", "color": "#6B705C", "tip": "Muted olive offers refined power dressing", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Inverted Triangle"]}},
+        {"name": "Rust linen shirt + chinos", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#CB997E", "tip": "Warm neutrals make your skin glow"},
+        {"name": "Olive bomber + white tee", "category": "Outfit", "silhouette": "Streetwear", "style": "Streetwear", "occasion": "Weekend", "color": "#A5A58D", "tip": "Olive is your power neutral"},
+        {"name": "Mustard kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#DDBEA9", "tip": "Warm yellows enhance your undertone"},
+        {"name": "Brown leather jacket + black jeans", "category": "Outfit", "silhouette": "Structured", "style": "Smart casual", "occasion": "Evening", "color": "#6B705C", "tip": "Deep earth tones ground your whole look"},
+        {"name": "Terracotta co-ord set", "category": "Co-ord", "silhouette": "Tailored Set", "style": "Trendy", "occasion": "Brunch", "color": "#B7B7A4", "tip": "Terracotta is your signature colour"},
     ],
     "Neutral Medium": [
-        {"name": "Slate grey shirt", "style": "Smart casual", "occasion": "Office", "color": "#8D99AE", "tip": "Cool greys complement neutral medium skin"},
-        {"name": "Crisp white co-ord", "style": "Classic", "occasion": "Everyday", "color": "#EDF2F4", "tip": "White gives you a clean, sharp look"},
-        {"name": "Bold red polo", "style": "Casual", "occasion": "Weekend", "color": "#EF233C", "tip": "Reds energise your neutral tone beautifully"},
-        {"name": "Deep maroon kurta", "style": "Ethnic", "occasion": "Festive", "color": "#D90429", "tip": "Deep reds are powerful on medium skin"},
-        {"name": "Charcoal blazer", "style": "Formal", "occasion": "Office", "color": "#2B2D42", "tip": "Charcoal is a medium skin superpower"},
+        {"name": "Crimson Wrap Cocktail Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Matte Satin", "style": "Feminine", "occasion": "Party", "color": "#EF233C", "tip": "Bold scarlet energizes neutral medium skin with high impact", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Maroon Tiered A-Line Evening Gown", "category": "Dress", "silhouette": "A-Line", "fabric": "Georgette", "style": "Classic", "occasion": "Wedding", "color": "#D90429", "tip": "Deep wine creates rich regal contrast", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Slate Silk Slip Midi Dress", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Hammered Silk", "style": "Minimal", "occasion": "Date Night", "color": "#8D99AE", "tip": "Understated slate silk delivers modern quiet luxury", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Hourglass", "Trapezoid"]}},
+        {"name": "Slate grey shirt", "category": "Outfit", "silhouette": "Tailored", "style": "Smart casual", "occasion": "Office", "color": "#8D99AE", "tip": "Cool greys complement neutral medium skin"},
+        {"name": "Crisp white co-ord", "category": "Co-ord", "silhouette": "Monochrome Set", "style": "Classic", "occasion": "Everyday", "color": "#EDF2F4", "tip": "White gives you a clean, sharp look"},
+        {"name": "Bold red polo", "category": "Outfit", "silhouette": "Fitted", "style": "Casual", "occasion": "Weekend", "color": "#EF233C", "tip": "Reds energise your neutral tone beautifully"},
+        {"name": "Deep maroon kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#D90429", "tip": "Deep reds are powerful on medium skin"},
+        {"name": "Charcoal blazer", "category": "Suit", "silhouette": "Structured", "style": "Formal", "occasion": "Office", "color": "#2B2D42", "tip": "Charcoal is a medium skin superpower"},
     ],
     "Cool Medium": [
-        {"name": "Royal purple shirt", "style": "Smart casual", "occasion": "Office", "color": "#9B5DE5", "tip": "Purples are electric on cool medium skin"},
-        {"name": "Hot pink co-ord", "style": "Trendy", "occasion": "Brunch", "color": "#F15BB5", "tip": "Vibrant pinks make cool skin pop"},
-        {"name": "Bright yellow kurta", "style": "Ethnic", "occasion": "Festive", "color": "#FEE440", "tip": "Bright yellows contrast beautifully"},
-        {"name": "Electric blue bomber", "style": "Streetwear", "occasion": "Weekend", "color": "#00BBF9", "tip": "Bold blues are your statement colour"},
-        {"name": "Mint green polo", "style": "Casual", "occasion": "Everyday", "color": "#00F5D4", "tip": "Cool greens amplify your undertone"},
+        {"name": "Royal Purple Velvet Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Plush Velvet", "style": "Feminine", "occasion": "Party", "color": "#9B5DE5", "tip": "Rich amethyst purple creates electric contrast", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Magenta Pleated A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Crepe", "style": "Trendy", "occasion": "Brunch", "color": "#F15BB5", "tip": "Vibrant fuchsia energizes cool undertones", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Electric Blue Column Slip Gown", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Liquid Satin", "style": "Couture", "occasion": "Date Night", "color": "#00BBF9", "tip": "Striking jewel blue creates sculpted drama", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Trapezoid"]}},
+        {"name": "Royal purple shirt", "category": "Outfit", "silhouette": "Tailored", "style": "Smart casual", "occasion": "Office", "color": "#9B5DE5", "tip": "Purples are electric on cool medium skin"},
+        {"name": "Hot pink co-ord", "category": "Co-ord", "silhouette": "Trendy Set", "style": "Trendy", "occasion": "Brunch", "color": "#F15BB5", "tip": "Vibrant pinks make cool skin pop"},
+        {"name": "Bright yellow kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#FEE440", "tip": "Bright yellows contrast beautifully"},
+        {"name": "Electric blue bomber", "category": "Outfit", "silhouette": "Sporty", "style": "Streetwear", "occasion": "Weekend", "color": "#00BBF9", "tip": "Bold blues are your statement colour"},
+        {"name": "Mint green polo", "category": "Outfit", "silhouette": "Fitted", "style": "Casual", "occasion": "Everyday", "color": "#00F5D4", "tip": "Cool greens amplify your undertone"},
     ],
     "Warm Tan": [
-        {"name": "Camel linen shirt", "style": "Casual", "occasion": "Everyday", "color": "#D4A373", "tip": "Warm camel enhances your natural richness"},
-        {"name": "Sage green co-ord", "style": "Relaxed", "occasion": "Weekend", "color": "#CCD5AE", "tip": "Muted greens harmonise with warm tan skin"},
-        {"name": "Warm white kurta", "style": "Ethnic", "occasion": "Festive", "color": "#FEFAE0", "tip": "Warm whites give a sun-kissed effect"},
-        {"name": "Gold-toned blazer", "style": "Smart casual", "occasion": "Office", "color": "#FAEDCD", "tip": "Gold undertones are your natural palette"},
-        {"name": "Light olive jacket", "style": "Streetwear", "occasion": "Casual", "color": "#E9EDC9", "tip": "Earthy lights look effortless on you"},
+        {"name": "Camel Silk Belted Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Feminine", "occasion": "Office", "color": "#D4A373", "tip": "Warm camel accentuates tan undertones with effortless poise", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Sage Pleated Tiered Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Chiffon Crepe", "style": "Relaxed", "occasion": "Brunch", "color": "#CCD5AE", "tip": "Muted sage brings organic balance and softness", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Warm Gold Empire Maxi Gown", "category": "Dress", "silhouette": "Empire Waist", "fabric": "Shimmer Organza", "style": "Ethnic", "occasion": "Wedding", "color": "#FAEDCD", "tip": "Sunlit gold radiates opulence on warm tan complexion", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Oval", "Triangle", "Hourglass"]}},
+        {"name": "Camel linen shirt", "category": "Outfit", "silhouette": "Relaxed", "style": "Casual", "occasion": "Everyday", "color": "#D4A373", "tip": "Warm camel enhances your natural richness"},
+        {"name": "Sage green co-ord", "category": "Co-ord", "silhouette": "Relaxed", "style": "Relaxed", "occasion": "Weekend", "color": "#CCD5AE", "tip": "Muted greens harmonise with warm tan skin"},
+        {"name": "Warm white kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#FEFAE0", "tip": "Warm whites give a sun-kissed effect"},
+        {"name": "Gold-toned blazer", "category": "Suit", "silhouette": "Structured", "style": "Smart casual", "occasion": "Office", "color": "#FAEDCD", "tip": "Gold undertones are your natural palette"},
+        {"name": "Light olive jacket", "category": "Outfit", "silhouette": "Layered", "style": "Streetwear", "occasion": "Casual", "color": "#E9EDC9", "tip": "Earthy lights look effortless on you"},
     ],
     "Neutral Tan": [
-        {"name": "Olive chinos + white tee", "style": "Casual", "occasion": "Everyday", "color": "#606C38", "tip": "Olive is your go-to neutral"},
-        {"name": "Forest green kurta", "style": "Ethnic", "occasion": "Festive", "color": "#283618", "tip": "Deep greens are rich and grounding"},
-        {"name": "Cream linen blazer", "style": "Smart casual", "occasion": "Office", "color": "#FEFAE0", "tip": "Clean neutrals let your skin do the talking"},
-        {"name": "Camel coat + black tee", "style": "Classic", "occasion": "Evening", "color": "#DDA15E", "tip": "Warm camel tones are timeless on tan skin"},
-        {"name": "Chocolate brown jacket", "style": "Streetwear", "occasion": "Weekend", "color": "#BC6C25", "tip": "Rich browns are deeply flattering on you"},
+        {"name": "Olive Draped Wrap Midi Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Modal Jersey", "style": "Feminine", "occasion": "Date Night", "color": "#606C38", "tip": "Draped olive complements neutral tan with sensual drape", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Chocolate Structured Blazer Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Tailored Crepe", "style": "Classic", "occasion": "Office", "color": "#BC6C25", "tip": "Warm espresso brown frames silhouette with executive elegance", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid"]}},
+        {"name": "Emerald A-Line Evening Gown", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Satin", "style": "Ethnic", "occasion": "Wedding", "color": "#283618", "tip": "Deep forest emerald creates unforgettable formal allure", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Triangle", "Inverted Triangle", "Oval"]}},
+        {"name": "Olive chinos + white tee", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#606C38", "tip": "Olive is your go-to neutral"},
+        {"name": "Forest green kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#283618", "tip": "Deep greens are rich and grounding"},
+        {"name": "Cream linen blazer", "category": "Suit", "silhouette": "Structured", "style": "Smart casual", "occasion": "Office", "color": "#FEFAE0", "tip": "Clean neutrals let your skin do the talking"},
+        {"name": "Camel coat + black tee", "category": "Outfit", "silhouette": "Overcoat", "style": "Classic", "occasion": "Evening", "color": "#DDA15E", "tip": "Warm camel tones are timeless on tan skin"},
+        {"name": "Chocolate brown jacket", "category": "Outfit", "silhouette": "Layered", "style": "Streetwear", "occasion": "Weekend", "color": "#BC6C25", "tip": "Rich browns are deeply flattering on you"},
     ],
     "Cool Tan": [
-        {"name": "Violet linen shirt", "style": "Smart casual", "occasion": "Office", "color": "#7400B8", "tip": "Deep purples make cool tan skin electric"},
-        {"name": "Indigo co-ord set", "style": "Trendy", "occasion": "Brunch", "color": "#6930C3", "tip": "Indigo tones are stunning on you"},
-        {"name": "Periwinkle kurta", "style": "Ethnic", "occasion": "Festive", "color": "#5E60CE", "tip": "Blue-purples highlight your cool undertone"},
-        {"name": "Cobalt blue polo", "style": "Casual", "occasion": "Everyday", "color": "#5390D9", "tip": "Bold blues complement cool tan beautifully"},
-        {"name": "Steel blue blazer", "style": "Classic", "occasion": "Formal", "color": "#4EA8DE", "tip": "Steel blues are your power colour"},
+        {"name": "Violet Silk Bias Slip Dress", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Hammered Silk", "style": "Feminine", "occasion": "Date Night", "color": "#7400B8", "tip": "Deep jewel violet turns heads with cool intensity", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Cobalt Blue Tailored Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Italian Crepe", "style": "Smart casual", "occasion": "Office", "color": "#5390D9", "tip": "Royal cobalt frames waist and creates confident presence", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Periwinkle Pleated Flounce Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Chiffon", "style": "Trendy", "occasion": "Brunch", "color": "#5E60CE", "tip": "Lilac-blue pastels soften and highlight cool tan complexion", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Violet linen shirt", "category": "Outfit", "silhouette": "Tailored", "style": "Smart casual", "occasion": "Office", "color": "#7400B8", "tip": "Deep purples make cool tan skin electric"},
+        {"name": "Indigo co-ord set", "category": "Co-ord", "silhouette": "Trendy Set", "style": "Trendy", "occasion": "Brunch", "color": "#6930C3", "tip": "Indigo tones are stunning on you"},
+        {"name": "Periwinkle kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#5E60CE", "tip": "Blue-purples highlight your cool undertone"},
+        {"name": "Cobalt blue polo", "category": "Outfit", "silhouette": "Fitted", "style": "Casual", "occasion": "Everyday", "color": "#5390D9", "tip": "Bold blues complement cool tan beautifully"},
+        {"name": "Steel blue blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#4EA8DE", "tip": "Steel blues are your power colour"},
     ],
     "Warm Deep": [
-        {"name": "Golden yellow kurta", "style": "Ethnic", "occasion": "Festive", "color": "#E9C46A", "tip": "Gold tones make deep warm skin radiate"},
-        {"name": "Rust linen shirt", "style": "Casual", "occasion": "Everyday", "color": "#F4A261", "tip": "Warm oranges are deeply complementary"},
-        {"name": "Terracotta co-ord", "style": "Trendy", "occasion": "Brunch", "color": "#E76F51", "tip": "Earthy reds are made for warm deep skin"},
-        {"name": "Sky blue bomber", "style": "Streetwear", "occasion": "Weekend", "color": "#A8DADC", "tip": "Cool contrast pops beautifully on you"},
-        {"name": "Ocean blue blazer", "style": "Classic", "occasion": "Formal", "color": "#457B9D", "tip": "Blue contrast is your statement move"},
+        {"name": "Golden Silk Belted Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Feminine", "occasion": "Party", "color": "#E9C46A", "tip": "Golden silk mirrors your warm radiance with waist-defining cinch", "tags": {"styleIdentity": ["Modern Professional", "Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Terracotta Pleated A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Italian Crepe", "style": "Feminine", "occasion": "Brunch", "color": "#E76F51", "tip": "Earthy terracotta enhances deep warmth while flared A-line balances proportions", "tags": {"styleIdentity": ["Modern Professional", "Clean Minimal"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Rust Satin Bias-Cut Slip Gown", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Hammered Satin", "style": "Feminine", "occasion": "Date Night", "color": "#F4A261", "tip": "Fluid drape highlights natural contours with a warm amber sheen", "tags": {"styleIdentity": ["Urban Trendsetter", "Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Ocean Blue Tailored Blazer Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Structured Wool Crepe", "style": "Classic", "occasion": "Office", "color": "#457B9D", "tip": "Sharp architectural lapels command presence with regal contrast", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Rectangle", "Trapezoid"]}},
+        {"name": "Sky Blue Empire-Waist Flounce Dress", "category": "Dress", "silhouette": "Empire Waist", "fabric": "Breathable Linen", "style": "Relaxed", "occasion": "Everyday", "color": "#A8DADC", "tip": "High waist placement elongates the frame with breezy pastel contrast", "tags": {"styleIdentity": ["Clean Minimal", "Active Lifestyle"], "bodyShapeFit": ["Oval", "Triangle", "Rectangle"]}},
+        {"name": "Amber Empire-Waist Chiffon Gown", "category": "Dress", "silhouette": "Empire Waist", "fabric": "Silk Chiffon", "style": "Ethnic", "occasion": "Wedding", "color": "#E9C46A", "tip": "High waist placement elongates the torso while flowing effortlessly over the hips", "tags": {"styleIdentity": ["Timeless Gentleman", "Modern Professional"], "bodyShapeFit": ["Oval", "Triangle", "Hourglass"]}},
+        {"name": "Golden yellow kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#E9C46A", "tip": "Gold tones make deep warm skin radiate"},
+        {"name": "Rust linen shirt", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#F4A261", "tip": "Warm oranges are deeply complementary"},
+        {"name": "Terracotta co-ord", "category": "Co-ord", "silhouette": "Tailored Set", "style": "Trendy", "occasion": "Brunch", "color": "#E76F51", "tip": "Earthy reds are made for warm deep skin"},
+        {"name": "Sky blue bomber", "category": "Outfit", "silhouette": "Sporty", "style": "Streetwear", "occasion": "Weekend", "color": "#A8DADC", "tip": "Cool contrast pops beautifully on you"},
+        {"name": "Ocean blue blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#457B9D", "tip": "Blue contrast is your statement move"},
     ],
     "Neutral Deep": [
-        {"name": "Crisp white kurta", "style": "Ethnic", "occasion": "Festive", "color": "#FFFFFF", "tip": "White is the ultimate contrast on deep skin"},
-        {"name": "Off-white linen shirt", "style": "Casual", "occasion": "Everyday", "color": "#F1FAEE", "tip": "Warm whites give a powerful clean look"},
-        {"name": "Sky blue Oxford", "style": "Smart casual", "occasion": "Office", "color": "#A8DADC", "tip": "Soft blues contrast deep skin strikingly"},
-        {"name": "Navy blazer", "style": "Classic", "occasion": "Formal", "color": "#457B9D", "tip": "Navy is regal on neutral deep skin"},
-        {"name": "Slate co-ord", "style": "Relaxed", "occasion": "Weekend", "color": "#1D3557", "tip": "Deep teals add sophisticated depth"},
+        {"name": "Ivory Silk Draped Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Heavy Silk Crepe", "style": "Classic", "occasion": "Party", "color": "#FFFFFF", "tip": "Luminous ivory creates striking contrast on deep skin", "tags": {"styleIdentity": ["Timeless Gentleman", "Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Navy Architectural Blazer Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Fine Wool Gabardine", "style": "Classic", "occasion": "Office", "color": "#457B9D", "tip": "Deep navy delivers regal authority and sharp silhouette", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Rectangle"]}},
+        {"name": "Slate Pleated A-Line Maxi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Georgette", "style": "Relaxed", "occasion": "Date Night", "color": "#1D3557", "tip": "Deep moody teal-slate adds poetic sophistication", "tags": {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Triangle", "Oval", "Inverted Triangle"]}},
+        {"name": "Crisp white kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#FFFFFF", "tip": "White is the ultimate contrast on deep skin"},
+        {"name": "Off-white linen shirt", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#F1FAEE", "tip": "Warm whites give a powerful clean look"},
+        {"name": "Sky blue Oxford", "category": "Outfit", "silhouette": "Classic Tailored", "style": "Smart casual", "occasion": "Office", "color": "#A8DADC", "tip": "Soft blues contrast deep skin strikingly"},
+        {"name": "Navy blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#457B9D", "tip": "Navy is regal on neutral deep skin"},
+        {"name": "Slate co-ord", "category": "Co-ord", "silhouette": "Relaxed", "style": "Relaxed", "occasion": "Weekend", "color": "#1D3557", "tip": "Deep teals add sophisticated depth"},
     ],
     "Cool Deep": [
-        {"name": "Ice blue linen shirt", "style": "Casual", "occasion": "Everyday", "color": "#48CAE4", "tip": "Cool blues are electric on deep skin"},
-        {"name": "Aqua co-ord set", "style": "Trendy", "occasion": "Brunch", "color": "#ADE8F4", "tip": "Aquas create a bold cool contrast"},
-        {"name": "Pale cyan kurta", "style": "Ethnic", "occasion": "Festive", "color": "#CAF0F8", "tip": "Cool teals bring out your deep tone"},
-        {"name": "Sky blue blazer", "style": "Classic", "occasion": "Formal", "color": "#90E0EF", "tip": "Light cool tones are your statement"},
-        {"name": "Ocean polo", "style": "Smart casual", "occasion": "Office", "color": "#0096C7", "tip": "Rich ocean blue is your power colour"},
+        {"name": "Ice Blue Silk Slip Gown", "category": "Dress", "silhouette": "Slip Maxi", "fabric": "Charmeuse Silk", "style": "Feminine", "occasion": "Date Night", "color": "#48CAE4", "tip": "Icy azure delivers breathtaking contrast against deep cool skin", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Aqua Pleated A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Italian Crepe", "style": "Trendy", "occasion": "Brunch", "color": "#ADE8F4", "tip": "Bright cool aqua brings fresh, vibrant energy", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Midnight Ocean Blazer Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Tailored Crepe", "style": "Formal", "occasion": "Office", "color": "#0096C7", "tip": "Bold jewel sapphire flatters frame with sharp lines", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid"]}},
+        {"name": "Ice blue linen shirt", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#48CAE4", "tip": "Cool blues are electric on deep skin"},
+        {"name": "Aqua co-ord set", "category": "Co-ord", "silhouette": "Trendy Set", "style": "Trendy", "occasion": "Brunch", "color": "#ADE8F4", "tip": "Aquas create a bold cool contrast"},
+        {"name": "Pale cyan kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#CAF0F8", "tip": "Cool teals bring out your deep tone"},
+        {"name": "Sky blue blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#90E0EF", "tip": "Light cool tones are your statement"},
+        {"name": "Ocean polo", "category": "Outfit", "silhouette": "Fitted", "style": "Smart casual", "occasion": "Office", "color": "#0096C7", "tip": "Rich ocean blue is your power colour"},
     ],
     "Warm Rich": [
-        {"name": "Amber kurta", "style": "Ethnic", "occasion": "Festive", "color": "#FFB703", "tip": "Gold and amber are your royalty palette"},
-        {"name": "Burnt orange co-ord", "style": "Trendy", "occasion": "Brunch", "color": "#FB8500", "tip": "Warm oranges make rich skin luminous"},
-        {"name": "Midnight blue blazer", "style": "Classic", "occasion": "Formal", "color": "#023047", "tip": "Deep navy creates a powerful contrast"},
-        {"name": "Teal linen shirt", "style": "Smart casual", "occasion": "Office", "color": "#219EBC", "tip": "Jewel teals are deeply flattering"},
-        {"name": "Sky blue polo", "style": "Casual", "occasion": "Everyday", "color": "#8ECAE6", "tip": "Light blues pop beautifully on rich skin"},
+        {"name": "Amber Gold Belted Wrap Gown", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Ethnic", "occasion": "Wedding", "color": "#FFB703", "tip": "Molten gold gives warm rich skin absolute majesty", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Burnt Orange Pleated Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Georgette", "style": "Trendy", "occasion": "Brunch", "color": "#FB8500", "tip": "Sunset orange creates luminous warmth and balanced movement", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Teal Draped Column Maxi Dress", "category": "Dress", "silhouette": "Column Maxi", "fabric": "Hammered Satin", "style": "Feminine", "occasion": "Date Night", "color": "#219EBC", "tip": "Jewel teal flatters rich warmth with royal presence", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Amber kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#FFB703", "tip": "Gold and amber are your royalty palette"},
+        {"name": "Burnt orange co-ord", "category": "Co-ord", "silhouette": "Trendy Set", "style": "Trendy", "occasion": "Brunch", "color": "#FB8500", "tip": "Warm oranges make rich skin luminous"},
+        {"name": "Midnight blue blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#023047", "tip": "Deep navy creates a powerful contrast"},
+        {"name": "Teal linen shirt", "category": "Outfit", "silhouette": "Tailored", "style": "Smart casual", "occasion": "Office", "color": "#219EBC", "tip": "Jewel teals are deeply flattering"},
+        {"name": "Sky blue polo", "category": "Outfit", "silhouette": "Fitted", "style": "Casual", "occasion": "Everyday", "color": "#8ECAE6", "tip": "Light blues pop beautifully on rich skin"},
     ],
     "Neutral Rich": [
-        {"name": "Crisp white kurta", "style": "Ethnic", "occasion": "Festive", "color": "#FFFFFF", "tip": "White is your most powerful colour"},
-        {"name": "Golden yellow shirt", "style": "Casual", "occasion": "Everyday", "color": "#E9C46A", "tip": "Warm yellows are stunning on rich skin"},
-        {"name": "Teal blazer", "style": "Smart casual", "occasion": "Office", "color": "#2A9D8F", "tip": "Teal adds depth and elegance"},
-        {"name": "Charcoal co-ord", "style": "Relaxed", "occasion": "Weekend", "color": "#264653", "tip": "Deep neutrals are effortlessly sharp"},
-        {"name": "Rust linen set", "style": "Trendy", "occasion": "Brunch", "color": "#F4A261", "tip": "Earthy warmth complements rich skin"},
+        {"name": "Crisp White Cutout Wrap Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Italian Linen Crepe", "style": "Classic", "occasion": "Party", "color": "#FFFFFF", "tip": "Pristine white is unmatched for contrast and clean luxury", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Golden Yellow A-Line Midi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Crepe", "style": "Feminine", "occasion": "Date Night", "color": "#E9C46A", "tip": "Warm yellow cascades with flattering fullness and radiance", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Teal Tailored Blazer Dress", "category": "Dress", "silhouette": "Blazer Dress", "fabric": "Structured Crepe", "style": "Smart casual", "occasion": "Office", "color": "#2A9D8F", "tip": "Refined peacock teal sharpens silhouette with executive poise", "tags": {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid"]}},
+        {"name": "Crisp white kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#FFFFFF", "tip": "White is your most powerful colour"},
+        {"name": "Golden yellow shirt", "category": "Outfit", "silhouette": "Casual", "style": "Casual", "occasion": "Everyday", "color": "#E9C46A", "tip": "Warm yellows are stunning on rich skin"},
+        {"name": "Teal blazer", "category": "Suit", "silhouette": "Structured", "style": "Smart casual", "occasion": "Office", "color": "#2A9D8F", "tip": "Teal adds depth and elegance"},
+        {"name": "Charcoal co-ord", "category": "Co-ord", "silhouette": "Relaxed", "style": "Relaxed", "occasion": "Weekend", "color": "#264653", "tip": "Deep neutrals are effortlessly sharp"},
+        {"name": "Rust linen set", "category": "Co-ord", "silhouette": "Tailored Set", "style": "Trendy", "occasion": "Brunch", "color": "#F4A261", "tip": "Earthy warmth complements rich skin"},
     ],
     "Cool Rich": [
-        {"name": "Lavender kurta", "style": "Ethnic", "occasion": "Festive", "color": "#CDB4DB", "tip": "Cool pastels contrast rich skin beautifully"},
-        {"name": "Blush pink co-ord", "style": "Trendy", "occasion": "Brunch", "color": "#FFC8DD", "tip": "Soft pinks create a striking contrast"},
-        {"name": "Rose pink shirt", "style": "Smart casual", "occasion": "Office", "color": "#FFAFCC", "tip": "Cool pinks are powerful on rich skin"},
-        {"name": "Baby blue linen set", "style": "Casual", "occasion": "Everyday", "color": "#BDE0FE", "tip": "Cool blues illuminate your tone"},
-        {"name": "Periwinkle blazer", "style": "Classic", "occasion": "Formal", "color": "#A2D2FF", "tip": "Blue-lilac tones are your signature"},
+        {"name": "Lavender Belted Wrap Midi Dress", "category": "Dress", "silhouette": "Wrap", "fabric": "Mulberry Silk", "style": "Ethnic", "occasion": "Wedding", "color": "#CDB4DB", "tip": "Cool lilac contrast against rich skin is otherworldly", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Hourglass", "Rectangle"]}},
+        {"name": "Blush Pink Pleated Maxi Dress", "category": "Dress", "silhouette": "A-Line", "fabric": "Silk Chiffon", "style": "Trendy", "occasion": "Party", "color": "#FFC8DD", "tip": "Soft rose blush creates romantic high contrast", "tags": {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Inverted Triangle", "Triangle", "Oval"]}},
+        {"name": "Periwinkle Column Evening Gown", "category": "Dress", "silhouette": "Column Maxi", "fabric": "Silk Crepe", "style": "Classic", "occasion": "Formal", "color": "#A2D2FF", "tip": "Steel lilac tones elongate the silhouette with royal elegance", "tags": {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Hourglass", "Rectangle", "Trapezoid"]}},
+        {"name": "Lavender kurta", "category": "Outfit", "silhouette": "Ethnic Tunic", "style": "Ethnic", "occasion": "Festive", "color": "#CDB4DB", "tip": "Cool pastels contrast rich skin beautifully"},
+        {"name": "Blush pink co-ord", "category": "Co-ord", "silhouette": "Trendy Set", "style": "Trendy", "occasion": "Brunch", "color": "#FFC8DD", "tip": "Soft pinks create a striking contrast"},
+        {"name": "Rose pink shirt", "category": "Outfit", "silhouette": "Tailored", "style": "Smart casual", "occasion": "Office", "color": "#FFAFCC", "tip": "Cool pinks are powerful on rich skin"},
+        {"name": "Baby blue linen set", "category": "Co-ord", "silhouette": "Relaxed", "style": "Casual", "occasion": "Everyday", "color": "#BDE0FE", "tip": "Cool blues illuminate your tone"},
+        {"name": "Periwinkle blazer", "category": "Suit", "silhouette": "Structured", "style": "Classic", "occasion": "Formal", "color": "#A2D2FF", "tip": "Blue-lilac tones are your signature"},
     ],
 }
 
@@ -461,9 +524,11 @@ STYLE_TAG_MAP = {
     "Minimal":      {"styleIdentity": ["Clean Minimal"], "bodyShapeFit": ["Rectangle", "Oval"]},
     "Relaxed":      {"styleIdentity": ["Active Lifestyle", "Clean Minimal"], "bodyShapeFit": ["Oval", "Rectangle"]},
     "Fresh":        {"styleIdentity": ["Clean Minimal", "Active Lifestyle"], "bodyShapeFit": ["Triangle", "Hourglass"]},
-    "Feminine":     {"styleIdentity": ["Modern Professional"], "bodyShapeFit": ["Hourglass", "Triangle"]},
+    "Feminine":     {"styleIdentity": ["Modern Professional", "Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Triangle", "Rectangle"]},
     "Streetwear":   {"styleIdentity": ["Urban Trendsetter"], "bodyShapeFit": ["Inverted Triangle", "Trapezoid"]},
-    "Formal":       {"styleIdentity": ["Timeless Gentleman"], "bodyShapeFit": ["Rectangle", "Trapezoid", "Inverted Triangle"]},
+    "Formal":       {"styleIdentity": ["Timeless Gentleman", "Modern Professional"], "bodyShapeFit": ["Rectangle", "Trapezoid", "Inverted Triangle"]},
+    "Dress":        {"styleIdentity": ["Modern Professional", "Clean Minimal", "Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Rectangle", "Triangle", "Inverted Triangle", "Oval", "Trapezoid"]},
+    "Couture":      {"styleIdentity": ["Timeless Gentleman", "Modern Professional", "Urban Trendsetter"], "bodyShapeFit": ["Hourglass", "Inverted Triangle", "Trapezoid", "Rectangle"]},
 }
 
 
@@ -477,6 +542,10 @@ def enrich_outfit_tags():
     unmapped = set()
     for outfits in OUTFITS.values():
         for outfit in outfits:
+            if "category" not in outfit:
+                outfit["category"] = "Outfit"
+            if "tags" in outfit:
+                continue
             mapping = STYLE_TAG_MAP.get(outfit["style"])
             if mapping is None:
                 unmapped.add(outfit["style"])
@@ -542,7 +611,13 @@ def get_my_analyses(limit: int = 10, user = Depends(get_current_user)):
 def get_outfits(skin_tone: str = Query(...), occasion: str = Query(None)):
     outfits = OUTFITS.get(skin_tone, [])
     if not outfits:
-        return {"error": f"No outfits found for tone: {skin_tone}"}
+        return {
+            "skin_tone": skin_tone,
+            "occasion": occasion,
+            "count": 0,
+            "outfits": [],
+            "message": f"No outfits found for tone: {skin_tone}"
+        }
 
     rule = OCCASION_RULES.get(occasion) if occasion else None
 
@@ -573,16 +648,16 @@ async def style_dna(
     height_cm: float = 170.0,
     user = Depends(get_current_user)
 ):
-    allowed = ['.jpg', '.jpeg', '.png', '.webp']
+    allowed = ['.jpg', '.jpeg', '.png', '.webp', '.avif']
     ext = os.path.splitext(file.filename)[1].lower()
     if ext not in allowed:
         return JSONResponse(status_code=400, content={
             "status": "error",
             "code": "INVALID_FILE_TYPE",
-            "message": f"File type {ext} not supported. Use jpg, png, or webp."
+            "message": f"File type {ext} not supported. Use jpg, png, webp, or avif."
         })
 
-    temp_filename = f"{uuid.uuid4()}{ext}"
+    temp_filename = f"{uuid.uuid4()}.jpg"
     temp_path = os.path.join(STYLE_DNA_UPLOAD_DIR, temp_filename)
 
     try:
@@ -596,13 +671,18 @@ async def style_dna(
                 "message": f"File {round(size_mb, 1)}MB exceeds 5MB limit."
             })
 
-        with open(temp_path, "wb") as f:
-            f.write(image_bytes)
+        # --- Decode image & save standard JPEG for YOLO ---
+        try:
+            pil_img = Image.open(BytesIO(image_bytes)).convert("RGB")
+            img_cv = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
+            pil_img.save(temp_path, "JPEG")
+        except Exception:
+            nparr = np.frombuffer(image_bytes, np.uint8)
+            img_cv = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+            if img_cv is not None:
+                cv2.imwrite(temp_path, img_cv)
 
         # --- Image Quality Gate (P0 fix) — runs BEFORE face/pose work ---
-        nparr = np.frombuffer(image_bytes, np.uint8)
-        img_cv = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-
         if img_cv is None:
             return JSONResponse(status_code=400, content={
                 "status": "error",

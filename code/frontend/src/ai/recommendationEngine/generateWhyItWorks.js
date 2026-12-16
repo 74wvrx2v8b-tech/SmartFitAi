@@ -6,11 +6,26 @@ export default function generateWhyItWorks(
 ) {
   const reasons = [];
 
-  // Skin tone — fixed: no longer prints raw hex, uses outfit.name
-  // or a generic phrase instead
+  // Dress & Silhouette specific anatomical flattery
+  const isDress = outfit.category === "Dress" || outfit.name?.toLowerCase().includes("dress") || outfit.name?.toLowerCase().includes("gown");
+  if (isDress && bodyShape) {
+    const DRESS_SHAPE_REASONS = {
+      "Hourglass": "Wrap and cinched cuts emphasize your natural hourglass waist proportion",
+      "Rectangle": "Flared hem and tailoring sculpt soft curves and waistline definition",
+      "Inverted Triangle": "A-line flared skirt creates harmonious balance with your shoulder line",
+      "Triangle": "Draws aesthetic focus upward while skimming effortlessly over hips",
+      "Oval": "Elevated empire waist and vertical draping elongate your silhouette",
+      "Trapezoid": "Tailored silhouette accentuates your naturally balanced athletic frame",
+    };
+    if (DRESS_SHAPE_REASONS[bodyShape]) {
+      reasons.push(DRESS_SHAPE_REASONS[bodyShape]);
+    }
+  }
+
+  // Skin tone — tone harmony
   if (skinTone) {
     reasons.push(
-      `This shade complements your ${skinTone.toLowerCase()} skin tone`
+      `This shade harmonizes with your ${skinTone.toLowerCase()} skin tone`
     );
   }
 

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { colors } from "./design-system/colors";
 
 import { getLocalResponse }
 from "./ai/assistant/localFashionBrain";
@@ -14,7 +15,9 @@ function FashionAssistantScreen({
   visibleOutfits,
   onAction
 }) {
-  const [voiceError, setVoiceError] = useState(null);
+  const [voiceError, setVoiceError] = useState(() =>
+    !SpeechRecognition ? "Voice isn't supported in this browser. Try Chrome or Edge." : null
+  );
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState(() => {
     const saved =
@@ -36,12 +39,13 @@ function FashionAssistantScreen({
   useState(false);
 
   const recognitionRef = useRef(null);
-
   const processQuestionRef = useRef(null);
+  const speakRef = useRef(null);
 
   // Keep ref always updated
   useEffect(() => {
     processQuestionRef.current = processQuestion;
+    speakRef.current = speak;
   });
 
   useEffect(() => {
@@ -53,7 +57,6 @@ function FashionAssistantScreen({
 
   useEffect(() => {
     if (!SpeechRecognition) {
-      setVoiceError("Voice isn't supported in this browser. Try Chrome or Edge.");
       return;
     }
 
@@ -80,7 +83,7 @@ function FashionAssistantScreen({
         transcript.includes("turn off voice mode")
       ) {
         stopListening();
-        speak("Voice mode turned off");
+        speakRef.current?.("Voice mode turned off");
         return;
       }
 
@@ -271,38 +274,50 @@ function FashionAssistantScreen({
         <button
           onClick={() => setIsOpen(true)}
           style={{
-            width: "64px",
-            height: "64px",
+            width: "56px",
+            height: "56px",
             borderRadius: "50%",
-            border: "none",
+            border: "1px solid rgba(212, 175, 55, 0.4)",
             cursor: "pointer",
-            fontSize: "28px",
-            background: "#6C63FF",
-            color: "#fff",
-            boxShadow:
-              "0 0 25px rgba(108,99,255,0.6)"
+            background: "linear-gradient(135deg, #1E2330 0%, #0F1117 100%)",
+            color: colors.gold,
+            fontSize: "20px",
+            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.2)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "scale(1.06)";
+            e.currentTarget.style.borderColor = colors.gold;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "scale(1)";
+            e.currentTarget.style.borderColor = "rgba(212, 175, 55, 0.4)";
           }}
         >
-          ✨
+          ✦
         </button>
       )}
 
       {isOpen && (
         <div
+          className="luxury-card"
           style={{
-            width: "320px",
-            height: "420px",
-            background: "#111827",
-            borderRadius: "16px",
-            padding: "16px",
-            border: "1px solid #333",
-            boxShadow:
-              "0 10px 40px rgba(0,0,0,0.5)",
+            width: "330px",
+            height: "440px",
+            background: "rgba(13, 15, 20, 0.94)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            borderRadius: "24px",
+            padding: "18px",
+            border: "1px solid rgba(212, 175, 55, 0.3)",
+            boxShadow: "0 20px 60px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.12)",
             display: "flex",
-            flexDirection: "column"
+            flexDirection: "column",
           }}
         >
-
           {/* Header */}
 
           <div
@@ -310,21 +325,42 @@ function FashionAssistantScreen({
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              marginBottom: "12px"
+              marginBottom: "12px",
+              borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+              paddingBottom: "10px",
             }}
           >
-            <strong
-              style={{
-                color: "#fff"
-              }}
-            >
-              Kiara Style Expert
-            </strong>
+            <div>
+              <p
+                style={{
+                  color: colors.gold,
+                  fontSize: "9px",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  fontWeight: "600",
+                  margin: 0,
+                }}
+              >
+                Atelier Concierge
+              </p>
+              <h4
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  color: "#FFFFFF",
+                  fontSize: "17px",
+                  fontWeight: "500",
+                  margin: "1px 0 0 0",
+                }}
+              >
+                Kiara &bull; Personal Stylist
+              </h4>
+            </div>
 
             <div
               style={{
                 display: "flex",
-                gap: "8px"
+                gap: "6px",
+                alignItems: "center",
               }}
             >
               <button
@@ -333,13 +369,15 @@ function FashionAssistantScreen({
                   localStorage.removeItem("smartfit-chat");
                 }}
                 style={{
-                  background: "#222",
-                  border: "none",
-                  color: "#fff",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  border: `1px solid ${colors.border}`,
+                  color: colors.textSecondary,
                   padding: "4px 8px",
-                  borderRadius: "6px",
+                  borderRadius: "999px",
                   cursor: "pointer",
-                  fontSize: "12px"
+                  fontSize: "10px",
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
                 }}
               >
                 Clear
@@ -350,12 +388,13 @@ function FashionAssistantScreen({
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#fff",
+                  color: colors.textSecondary,
                   cursor: "pointer",
-                  fontSize: "16px"
+                  fontSize: "18px",
+                  padding: "0 4px",
                 }}
               >
-                ✕
+                &times;
               </button>
             </div>
           </div>
@@ -367,96 +406,104 @@ function FashionAssistantScreen({
               flex: 1,
               overflowY: "auto",
               marginBottom: "12px",
-              paddingRight: "4px"
+              paddingRight: "4px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
             }}
           >
             {messages.length === 0 && (
               <div
                 style={{
-                  color: "#9CA3AF",
-                  fontSize: "14px",
+                  color: colors.textSecondary,
+                  fontSize: "13px",
                   textAlign: "center",
-                  marginTop: "30px"
+                  marginTop: "40px",
+                  lineHeight: "1.6",
                 }}
               >
-                Ask me anything about your style ✨
+                <p style={{ color: colors.gold, fontSize: "18px", marginBottom: "4px" }}>✦</p>
+                Inquire about silhouette pairings, occasions, or harmonic color palettes.
               </div>
             )}
 
-            {messages.map((msg, index) => (
-              <div
-                key={index}
-                style={{
-                  marginBottom: "10px",
-                  textAlign:
-                    msg.sender === "user"
-                      ? "right"
-                      : "left"
-                }}
-              >
+            {messages.map((msg, index) => {
+              const isUser = msg.sender === "user";
+              return (
                 <div
+                  key={index}
                   style={{
-                    display: "inline-block",
-                    padding: "8px 12px",
-                    borderRadius: "12px",
-                    maxWidth: "85%",
-                    background:
-                      msg.sender === "user"
-                        ? "#6C63FF"
-                        : "#222",
-                    color: "#fff"
+                    display: "flex",
+                    justifyContent: isUser ? "flex-end" : "flex-start",
                   }}
                 >
-                  {msg.text}
+                  <div
+                    style={{
+                      padding: "9px 13px",
+                      borderRadius: isUser ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
+                      maxWidth: "85%",
+                      background: isUser ? "rgba(212, 175, 55, 0.16)" : "rgba(255, 255, 255, 0.04)",
+                      border: isUser ? "1px solid rgba(212, 175, 55, 0.35)" : "1px solid rgba(255, 255, 255, 0.06)",
+                      color: isUser ? "#FFFFFF" : "#E2E8F0",
+                      fontSize: "12.5px",
+                      lineHeight: "1.5",
+                    }}
+                  >
+                    {msg.text}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Input */}
+          {/* Input & Action Bar */}
 
-          <input
-            value={question}
-            onChange={(e) =>
-              setQuestion(e.target.value)
-            }
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleAsk();
-              }
-            }}
-            placeholder="Ask about outfits, colors or style..."
+          <div
             style={{
-              width: "100%",
-              padding: "10px",
-              marginBottom: "10px",
-              borderRadius: "8px",
-              border: "1px solid #444",
-              background: "#1F2937",
-              color: "#fff"
-            }}
-          />
-
-          <button
-            onClick={handleAsk}
-            style={{
-              width: "100%",
-              padding: "10px",
-              marginTop: "8px",
-              marginBottom: "10px",
-              boxSizing: "border-box",
-              borderRadius: "8px",
-              border: "1px solid #444",
-              background: "#1F2937",
-              color: "#fff"
+              display: "flex",
+              gap: "6px",
+              marginBottom: "6px",
             }}
           >
-            Ask
-          </button>
+            <input
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleAsk();
+              }}
+              placeholder="Ask Kiara about styling, color, fit..."
+              style={{
+                flex: 1,
+                padding: "10px 14px",
+                borderRadius: "12px",
+                border: `1px solid ${colors.border}`,
+                background: "rgba(255, 255, 255, 0.03)",
+                color: "#FFFFFF",
+                fontSize: "12.5px",
+                outline: "none",
+              }}
+            />
+
+            <button
+              onClick={handleAsk}
+              style={{
+                background: "linear-gradient(135deg, #E5C365 0%, #D4AF37 100%)",
+                color: "#08090C",
+                border: "none",
+                borderRadius: "12px",
+                padding: "0 14px",
+                cursor: "pointer",
+                fontWeight: "700",
+                fontSize: "12px",
+              }}
+            >
+              Ask
+            </button>
+          </div>
 
           {voiceError && (
-            <p style={{ color: "#FF6B6B", fontSize: "11px", marginBottom: "8px", textAlign: "center" }}>
-              ⚠️ {voiceError}
+            <p style={{ color: "#F43F5E", fontSize: "11px", margin: "0 0 6px 0", textAlign: "center" }}>
+              {voiceError}
             </p>
           )}
 
@@ -465,19 +512,24 @@ function FashionAssistantScreen({
             disabled={!SpeechRecognition}
             style={{
               width: "100%",
-              padding: "10px",
-              marginTop: "8px",
-              background: isListening ? "#CC3333" : "#222",
-              color: "#fff",
-              border: "none",
-              borderRadius: "8px",
+              padding: "9px",
+              background: isListening ? "rgba(244, 63, 94, 0.2)" : "rgba(255, 255, 255, 0.03)",
+              color: isListening ? "#F43F5E" : colors.gold,
+              border: isListening ? "1px solid #F43F5E" : "1px solid rgba(212, 175, 55, 0.3)",
+              borderRadius: "12px",
               cursor: SpeechRecognition ? "pointer" : "not-allowed",
-              opacity: SpeechRecognition ? 1 : 0.5,
+              fontSize: "11.5px",
+              fontWeight: "600",
+              letterSpacing: "0.04em",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
             }}
           >
-            {isListening ? "⏹ Stop Listening" : "🎙️ Talk To Kiara"}
+            <span>{isListening ? "⏹" : "🎙️"}</span>
+            <span>{isListening ? "Stop Listening" : "Voice Consultation"}</span>
           </button>
-
         </div>
       )}
 

@@ -106,28 +106,40 @@ function AuthScreen() {
       >
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: "32px" }}>
-          <h1
+          <p
             style={{
-              fontSize: "26px",
-              fontWeight: "800",
-              color: colors.text,
-              margin: 0,
+              color: colors.gold,
+              fontSize: "10px",
+              letterSpacing: "0.22em",
+              textTransform: "uppercase",
+              fontWeight: "600",
               marginBottom: "8px",
             }}
           >
-            SmartFit{" "}
-            <span style={{ color: colors.primary }}>AI</span>
+            Atelier Priv&eacute; &bull; SmartFit AI
+          </p>
+          <h1
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: "34px",
+              fontWeight: "500",
+              letterSpacing: "0.04em",
+              color: "#FFFFFF",
+              margin: "0 0 8px 0",
+            }}
+          >
+            The Style Suite
           </h1>
           <p
             style={{
               color: colors.textSecondary,
-              fontSize: "14px",
+              fontSize: "13.5px",
               margin: 0,
             }}
           >
             {mode === "login"
-              ? "Welcome back — log in to continue"
-              : "Create your account"}
+              ? "Sign in to access your curated silhouette & looks"
+              : "Create your personal style identity"}
           </p>
         </div>
 
@@ -135,22 +147,22 @@ function AuthScreen() {
         {confirmationMessage && (
           <div
             style={{
-              background: "rgba(0,194,168,0.12)",
-              border: `1px solid ${colors.success}`,
-              borderRadius: 16,
+              background: "rgba(16, 185, 129, 0.1)",
+              border: "1px solid rgba(16, 185, 129, 0.3)",
+              borderRadius: "16px",
               padding: "14px",
               marginBottom: "20px",
             }}
           >
             <p
               style={{
-                color: colors.success,
+                color: "#10B981",
                 fontSize: "13px",
                 margin: 0,
                 lineHeight: "1.5",
               }}
             >
-              ✓ {confirmationMessage}
+              ✦ {confirmationMessage}
             </p>
           </div>
         )}
@@ -159,16 +171,16 @@ function AuthScreen() {
         {error && (
           <div
             style={{
-              background: "#2A0F0F",
-              border: "1px solid #CC3333",
-              borderRadius: 16,
+              background: "rgba(244, 63, 94, 0.1)",
+              border: "1px solid rgba(244, 63, 94, 0.3)",
+              borderRadius: "16px",
               padding: "14px",
               marginBottom: "20px",
             }}
           >
             <p
               style={{
-                color: "#FF6B6B",
+                color: "#FDA4AF",
                 fontSize: "13px",
                 margin: 0,
               }}
@@ -180,11 +192,13 @@ function AuthScreen() {
 
         {/* Form */}
         <div
+          className="luxury-card"
           style={{
-            background: colors.card,
-            border: `1px solid ${colors.border}`,
-            borderRadius: 24,
-            padding: "24px",
+            background: "linear-gradient(180deg, #13161F 0%, #0D0F14 100%)",
+            border: "1px solid rgba(212, 175, 55, 0.25)",
+            borderRadius: "24px",
+            padding: "26px 22px",
+            boxShadow: "0 12px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.08)",
           }}
         >
           <div style={{ marginBottom: "16px" }}>
@@ -192,27 +206,31 @@ function AuthScreen() {
               style={{
                 display: "block",
                 color: colors.textSecondary,
-                fontSize: "13px",
+                fontSize: "11px",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                fontWeight: "600",
                 marginBottom: "8px",
               }}
             >
-              Email
+              Email Address
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="client@couture.com"
               required
               style={{
                 width: "100%",
-                padding: "12px",
+                padding: "12px 14px",
                 borderRadius: "12px",
                 border: `1px solid ${colors.border}`,
-                background: colors.background,
+                background: "rgba(255, 255, 255, 0.03)",
                 color: colors.text,
                 boxSizing: "border-box",
                 fontSize: "14px",
+                outline: "none",
               }}
             />
           </div>
@@ -222,7 +240,10 @@ function AuthScreen() {
               style={{
                 display: "block",
                 color: colors.textSecondary,
-                fontSize: "13px",
+                fontSize: "11px",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                fontWeight: "600",
                 marginBottom: "8px",
               }}
             >
@@ -237,13 +258,14 @@ function AuthScreen() {
               minLength={8}
               style={{
                 width: "100%",
-                padding: "12px",
+                padding: "12px 14px",
                 borderRadius: "12px",
                 border: `1px solid ${colors.border}`,
-                background: colors.background,
+                background: "rgba(255, 255, 255, 0.03)",
                 color: colors.text,
                 boxSizing: "border-box",
                 fontSize: "14px",
+                outline: "none",
               }}
             />
           </div>
@@ -253,22 +275,24 @@ function AuthScreen() {
             disabled={loading}
             style={{
               width: "100%",
-              background: colors.primary,
-              color: "#FFFFFF",
+              background: "linear-gradient(135deg, #E5C365 0%, #D4AF37 50%, #C5A059 100%)",
+              color: "#08090C",
               border: "none",
-              padding: "14px",
-              borderRadius: "16px",
+              padding: "16px",
+              borderRadius: "14px",
               fontWeight: "700",
-              fontSize: "15px",
-              cursor: loading ? "default" : "pointer",
-              opacity: loading ? 0.7 : 1,
+              fontSize: "13.5px",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              cursor: loading ? "wait" : "pointer",
+              boxShadow: "0 8px 24px rgba(212, 175, 55, 0.25)",
             }}
           >
             {loading
-              ? "Please wait..."
+              ? "Synthesizing..."
               : mode === "login"
-              ? "Log In"
-              : "Sign Up"}
+              ? "Enter Style Suite"
+              : "Create Couture Profile"}
           </button>
         </div>
 
@@ -277,9 +301,10 @@ function AuthScreen() {
             onClick={handleForgotPassword}
             style={{
               textAlign: "center",
-              marginTop: "14px",
-              color: colors.primary,
-              fontSize: "13px",
+              marginTop: "16px",
+              color: colors.gold,
+              fontSize: "12px",
+              letterSpacing: "0.02em",
               cursor: "pointer",
             }}
           >
@@ -287,9 +312,9 @@ function AuthScreen() {
           </p>
         )}
 
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", margin: "20px 0" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", margin: "22px 0" }}>
           <div style={{ flex: 1, height: "1px", background: colors.border }} />
-          <span style={{ color: colors.textSecondary, fontSize: "12px" }}>OR</span>
+          <span style={{ color: colors.textMuted, fontSize: "11px", letterSpacing: "0.1em" }}>OR</span>
           <div style={{ flex: 1, height: "1px", background: colors.border }} />
         </div>
 
@@ -297,14 +322,21 @@ function AuthScreen() {
           onClick={handleGoogleLogin}
           style={{
             width: "100%",
-            background: colors.card,
+            background: "rgba(255, 255, 255, 0.03)",
             color: colors.text,
             border: `1px solid ${colors.border}`,
             padding: "14px",
             borderRadius: "16px",
             fontWeight: "600",
-            fontSize: "14px",
+            fontSize: "13px",
+            letterSpacing: "0.02em",
             cursor: "pointer",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = colors.gold;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = colors.border;
           }}
         >
           Continue with Google
@@ -320,8 +352,8 @@ function AuthScreen() {
           }}
         >
           {mode === "login"
-            ? "Don't have an account? "
-            : "Already have an account? "}
+            ? "New to SmartFit AI? "
+            : "Already hold a profile? "}
           <span
             onClick={() => {
               setMode(mode === "login" ? "signup" : "login");
@@ -329,12 +361,13 @@ function AuthScreen() {
               setConfirmationMessage(null);
             }}
             style={{
-              color: colors.primary,
+              color: colors.gold,
               fontWeight: "600",
               cursor: "pointer",
+              marginLeft: "4px",
             }}
           >
-            {mode === "login" ? "Sign up" : "Log in"}
+            {mode === "login" ? "Begin Consultation" : "Sign In"}
           </span>
         </p>
       </div>

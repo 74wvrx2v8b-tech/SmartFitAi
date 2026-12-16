@@ -3,12 +3,11 @@ import { colors } from "./design-system/colors";
 
 function WardrobeScreen({ accessToken, onBack }) {
   const [looks, setLooks] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(accessToken));
   const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!accessToken) {
-      setLoading(false);
       return;
     }
 
@@ -59,72 +58,95 @@ function WardrobeScreen({ accessToken, onBack }) {
       style={{
         width: "100%",
         maxWidth: "420px",
+        margin: "0 auto",
       }}
     >
       <div
+        className="luxury-card"
         style={{
-          background: colors.card,
+          background: "linear-gradient(180deg, #13161F 0%, #0D0F14 100%)",
           borderRadius: "24px",
-          padding: "24px",
+          padding: "24px 20px",
           marginBottom: "20px",
-          border: `1px solid ${colors.border}`,
+          border: "1px solid rgba(212, 175, 55, 0.25)",
           textAlign: "center",
+          boxShadow: "0 12px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.08)",
         }}
       >
-        <h2
+        <p
           style={{
-            color: colors.text,
-            margin: 0,
-            fontSize: "28px",
-            fontWeight: "700",
+            color: colors.gold,
+            fontSize: "10px",
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            fontWeight: "600",
+            marginBottom: "6px",
           }}
         >
-          My Wardrobe 👕
+          Capsule Archive &bull; Vault
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-serif)",
+            color: "#FFFFFF",
+            margin: 0,
+            fontSize: "28px",
+            fontWeight: "500",
+            letterSpacing: "0.02em",
+          }}
+        >
+          The Curated Wardrobe
         </h2>
 
         <p
           style={{
             color: colors.textSecondary,
-            marginTop: "10px",
+            fontSize: "13px",
+            marginTop: "6px",
           }}
         >
-          Your saved outfit recommendations
+          Your personal collection of saved silhouettes and looks
         </p>
       </div>
 
       {loading && (
-        <p style={{ color: colors.textSecondary, textAlign: "center", fontSize: "13px" }}>
-          Loading your wardrobe...
+        <p style={{ color: colors.gold, textAlign: "center", fontSize: "13px", padding: "20px 0" }}>
+          ✦ Accessing wardrobe vault...
         </p>
       )}
 
       {error && (
-        <p style={{ color: "#FF6B6B", textAlign: "center", fontSize: "13px", marginBottom: "16px" }}>
+        <p style={{ color: "#F43F5E", textAlign: "center", fontSize: "13px", marginBottom: "16px" }}>
           ⚠️ {error}
         </p>
       )}
 
       {!loading && looks.length === 0 && !error && (
         <div
+          className="luxury-card"
           style={{
-            background: colors.card,
+            background: "#0D0F14",
             borderRadius: "20px",
-            padding: "30px",
+            padding: "36px 20px",
             textAlign: "center",
             border: `1px solid ${colors.border}`,
           }}
         >
-          <h3 style={{ color: colors.text }}>
-            No Saved Looks Yet
+          <p style={{ fontSize: "28px", color: colors.gold, marginBottom: "8px" }}>✦</p>
+          <h3 style={{ fontFamily: "var(--font-serif)", color: "#FFFFFF", fontSize: "20px", fontWeight: "500", margin: "0 0 8px 0" }}>
+            Vault Awaiting Curation
           </h3>
 
           <p
             style={{
               color: colors.textSecondary,
+              fontSize: "13px",
+              lineHeight: "1.6",
+              maxWidth: "280px",
+              margin: "0 auto",
             }}
           >
-            Save outfit recommendations to build
-            your personal wardrobe.
+            Explore your outfit feed and save your favorite ensemble recommendations to build your lookbook.
           </p>
         </div>
       )}
@@ -133,61 +155,88 @@ function WardrobeScreen({ accessToken, onBack }) {
         <div
           style={{
             display: "grid",
-            gap: "14px",
+            gap: "12px",
           }}
         >
           {looks.map((look) => (
             <div
               key={look.id}
+              className="luxury-card"
               style={{
-                background: colors.card,
-                borderRadius: "20px",
+                background: "#0D0F14",
+                borderRadius: "18px",
                 overflow: "hidden",
-                border: `1px solid ${colors.border}`,
+                border: "1px solid rgba(255, 255, 255, 0.08)",
               }}
             >
               <div
                 style={{
-                  height: "80px",
+                  height: "70px",
                   background: look.color || colors.primary,
+                  position: "relative",
                 }}
-              />
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(13,15,20,0.9) 100%)",
+                  }}
+                />
+              </div>
 
-              <div style={{ padding: "16px" }}>
+              <div style={{ padding: "14px 16px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <h3
                     style={{
-                      color: colors.text,
-                      marginBottom: "8px",
-                      marginTop: 0,
+                      fontFamily: "var(--font-serif)",
+                      color: "#FFFFFF",
+                      margin: "0 0 4px 0",
+                      fontSize: "18px",
+                      fontWeight: "600",
                     }}
                   >
-                    ❤️ {look.outfit_name}
+                    {look.outfit_name}
                   </h3>
 
                   <button
                     onClick={() => handleDelete(look.id)}
                     style={{
-                      background: "transparent",
+                      background: "rgba(255, 255, 255, 0.04)",
                       border: "none",
                       color: colors.textMuted,
                       cursor: "pointer",
-                      fontSize: "13px",
-                      padding: "2px 6px",
+                      fontSize: "14px",
+                      padding: "4px 8px",
+                      borderRadius: "6px",
                     }}
                   >
-                    ✕
+                    &times;
                   </button>
                 </div>
 
-                <p
-                  style={{
-                    color: colors.textSecondary,
-                    fontSize: "14px",
-                  }}
-                >
-                  {look.style_identity} • {look.occasion}
-                </p>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "4px" }}>
+                  <span
+                    style={{
+                      color: colors.gold,
+                      fontSize: "11px",
+                      letterSpacing: "0.06em",
+                      textTransform: "uppercase",
+                      fontWeight: "600",
+                    }}
+                  >
+                    {look.occasion || "Bespoke"}
+                  </span>
+                  <span style={{ color: colors.border }}>&bull;</span>
+                  <span
+                    style={{
+                      color: colors.textSecondary,
+                      fontSize: "12px",
+                    }}
+                  >
+                    {look.style_identity || "Signature Style"}
+                  </span>
+                </div>
               </div>
             </div>
           ))}
@@ -199,16 +248,26 @@ function WardrobeScreen({ accessToken, onBack }) {
         style={{
           width: "100%",
           marginTop: "20px",
-          background: colors.primary,
-          color: "#FFFFFF",
-          border: "none",
-          padding: "16px",
-          borderRadius: "18px",
-          fontWeight: "700",
+          background: "transparent",
+          color: colors.textSecondary,
+          border: `1px solid ${colors.border}`,
+          padding: "14px",
+          borderRadius: "16px",
+          fontWeight: "600",
+          fontSize: "13px",
+          letterSpacing: "0.04em",
           cursor: "pointer",
         }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = colors.gold;
+          e.currentTarget.style.color = "#FFFFFF";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = colors.border;
+          e.currentTarget.style.color = colors.textSecondary;
+        }}
       >
-        Back To Home
+        &larr; Return To Dashboard
       </button>
     </div>
   );

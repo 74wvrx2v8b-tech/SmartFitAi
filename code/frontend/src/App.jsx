@@ -39,11 +39,10 @@ export default function App() {
   // a fallback if the profile fetch itself fails.
   const [onboardingComplete, setOnboardingComplete] = useState(null);
   const [onboardingAnswers, setOnboardingAnswers] = useState({});
-  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileLoading, setProfileLoading] = useState(() => Boolean(isAuthenticated && accessToken));
 
   useEffect(() => {
     if (!isAuthenticated || !accessToken) {
-      setProfileLoading(false);
       return;
     }
 
@@ -418,67 +417,89 @@ export default function App() {
         minHeight: "100vh",
         background: colors.background,
         color: colors.text,
-        fontFamily: "Inter, sans-serif",
+        fontFamily: "var(--font-sans)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
       }}
     >
-      {/* Header — single sticky header, Log Out merged in top-right */}
+      {/* Header — Editorial Luxury Masthead with Glassmorphism */}
 
       <div
         style={{
           position: "sticky",
           top: 0,
-          zIndex: 10,
+          zIndex: 40,
           width: "100%",
-          background: colors.background,
-          padding: "18px 20px 14px",
+          background: "rgba(8, 9, 12, 0.82)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          padding: "16px 20px 14px",
           textAlign: "center",
           borderBottom: `1px solid ${colors.border}`,
-          position: "relative",
+          boxShadow: "0 4px 20px rgba(0, 0, 0, 0.4)",
         }}
       >
         <button
           onClick={logout}
           style={{
             position: "absolute",
-            right: "20px",
-            top: "18px",
-            background: "transparent",
+            right: "16px",
+            top: "50%",
+            transform: "translateY(-50%)",
+            background: "rgba(255, 255, 255, 0.03)",
             border: `1px solid ${colors.border}`,
             color: colors.textSecondary,
-            borderRadius: "12px",
-            padding: "6px 12px",
-            fontSize: "12px",
+            borderRadius: "999px",
+            padding: "5px 12px",
+            fontSize: "11px",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            fontWeight: "500",
             cursor: "pointer",
           }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = colors.gold;
+            e.currentTarget.style.color = "#FFFFFF";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = colors.border;
+            e.currentTarget.style.color = colors.textSecondary;
+          }}
         >
-          Log Out
+          Sign Out
         </button>
 
         <p
           style={{
-            color: colors.textSecondary,
-            fontSize: "12px",
-            marginBottom: "6px",
+            color: colors.gold,
+            fontSize: "9.5px",
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            fontWeight: "600",
+            margin: "0 0 2px 0",
           }}
         >
-          Your Personal AI Stylist Kiara.
+          Atelier &bull; Personal Stylist
         </p>
 
         <h1
           style={{
+            fontFamily: "var(--font-serif)",
             fontSize: "24px",
-            fontWeight: "800",
-            letterSpacing: "-0.6px",
+            fontWeight: "600",
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
             margin: 0,
+            color: "#FFFFFF",
           }}
         >
           SmartFit{" "}
           <span
             style={{
-              color: colors.primary,
+              color: colors.gold,
+              fontWeight: "400",
+              fontStyle: "italic",
             }}
           >
             AI
@@ -492,45 +513,66 @@ export default function App() {
         style={{
           width: "100%",
           maxWidth: "420px",
-          padding: "24px 16px",
+          padding: "20px 16px",
           paddingBottom: "140px"
         }}
       >
-        {/* Error */}
+        {/* Error — Refined Haute Alert Card */}
 
         {error && (
           <div
             style={{
-              background: "#2A0F0F",
-              border: "1px solid #CC3333",
-              borderRadius: 16,
-              padding: "16px",
+              background: "rgba(244, 63, 94, 0.08)",
+              border: "1px solid rgba(244, 63, 94, 0.3)",
+              borderRadius: "18px",
+              padding: "16px 18px",
               marginBottom: 24,
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.3)",
             }}
           >
-            <p
-              style={{
-                color: "#FF6B6B",
-                fontSize: 14,
-                marginBottom: 12,
-              }}
-            >
-              ⚠️ {error}
-            </p>
+            <div style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
+              <span style={{ fontSize: "16px" }}>✦</span>
+              <p
+                style={{
+                  color: "#FDA4AF",
+                  fontSize: "13.5px",
+                  lineHeight: "1.5",
+                  margin: 0,
+                }}
+              >
+                {(() => {
+                  if (typeof error === "string" && error.trim().startsWith("{")) {
+                    try {
+                      const parsed = JSON.parse(error);
+                      return parsed.message || parsed.detail || error;
+                    } catch {
+                      return error;
+                    }
+                  }
+                  return error;
+                })()}
+              </p>
+            </div>
 
             <button
               onClick={() => setError(null)}
               style={{
-                background: colors.primary,
+                alignSelf: "flex-end",
+                background: "rgba(255, 255, 255, 0.08)",
                 color: "#FFFFFF",
-                border: "none",
-                borderRadius: 12,
-                padding: "10px 16px",
+                border: "1px solid rgba(255, 255, 255, 0.15)",
+                borderRadius: "999px",
+                padding: "6px 16px",
                 cursor: "pointer",
-                fontWeight: 600,
+                fontWeight: "600",
+                fontSize: "12px",
+                letterSpacing: "0.04em",
               }}
             >
-              Try Again
+              Dismiss
             </button>
           </div>
         )}
@@ -539,13 +581,12 @@ export default function App() {
           <>
 
             <HomeScreen
-              userId={userId}
               accessToken={accessToken}
               styleDNA={styleDNA}
               onAnalyze={() => setView("upload")}
               onPalette={() => setView("palette")}
               onViewLooks={() => {
-                if (result) {
+                if (result || latestAnalysis) {
                   setView("feed");
                 } else {
                   alert("Please analyze a photo first.");
@@ -583,13 +624,13 @@ export default function App() {
 
         {view === "feed" && (
           <OutfitFeed
-            skinTone={result?.style_dna?.skin_tone?.tone}
+            skinTone={currentSkinTone}
             styleDNA={styleDNA}
             onBack={() => setView("home")}
             savedLooks={savedLooksFromServer}
             setSavedLooks={setSavedLooksFromServer}
-            bodyShape={result?.style_dna?.body_shape?.body_shape}
-            shapeRules={result?.style_dna?.shape_rules}
+            bodyShape={currentBodyShape}
+            shapeRules={currentShapeRules}
             onOpenWardrobe={() => setView("wardrobe")}
             onOpenPalette={() => setView("palette")}
             onOpenUpload={() => setView("upload")}
@@ -631,8 +672,8 @@ export default function App() {
       </div>
 
       <FashionAssistantScreen
-        skinTone={result?.style_dna?.skin_tone}
-        bodyShape={result?.style_dna?.body_shape?.body_shape}
+        skinTone={currentSkinTone}
+        bodyShape={currentBodyShape}
         styleDNA={styleDNA}
         visibleOutfits={visibleOutfits}
         onAction={(action) => {
@@ -644,6 +685,7 @@ export default function App() {
       />
 
       <BottomNavigation
+        activeView={view}
         onHome={() => setView("home")}
         onAnalyze={() => setView("upload")}
         onPalette={() => setView("palette")}
