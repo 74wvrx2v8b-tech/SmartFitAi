@@ -5,6 +5,8 @@ from io import BytesIO
 from PIL import Image
 from dotenv import load_dotenv
 
+load_dotenv()
+
 from ai.body_analysis.gemini_service import ask_gemini
 
 import shutil
@@ -34,8 +36,6 @@ from slowapi.errors import RateLimitExceeded
 from fastapi.middleware.cors import CORSMiddleware
 
 from pydantic import BaseModel
-
-load_dotenv()
 
 REQUIRED_ENV_VARS = [
     "SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_KEY", "GEMINI_API_KEY"
